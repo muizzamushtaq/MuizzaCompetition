@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a professional wedding photography session with Muizza Ahmad.">
+    <title>Book Your Session - Muizza Ahmad Photography</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+    <!-- ============================================
+         NAVIGATION BAR
+         ============================================ -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-camera"></i> Muizza Ahmad
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="booking.html">Book Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         BOOKING PAGE HEADER
+         ============================================ -->
+    <section class="py-5 bg-dark text-white text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Book Your Session</h1>
+            <p class="lead">Our booking system is secure, fast, and easy to use</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         BOOKING FORM SECTION
+         ============================================ -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Form Column -->
+                <div class="col-lg-7">
+                    <div class="booking-form bg-light p-5 rounded">
+                        <h2 class="mb-4">Tell Us About Your Event</h2>
+                        
+                        <form id="bookingForm" class="booking-form-element">
+                            <!-- Client Name -->
+                            <div class="mb-4">
+                                <label for="clientName" class="form-label fw-bold">Full Name <span class="text-danger">*</span></label>
+                                <input 
+                                    type="text" 
+                                    class="form-control form-control-lg" 
+                                    id="clientName" 
+                                    name="clientName"
+                                    placeholder="John Doe"
+                                    required>
+                                <small class="text-danger" id="clientNameError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-4">
+                                <label for="clientEmail" class="form-label fw-bold">Email Address <span class="text-danger">*</span></label>
+                                <input 
+                                    type="email" 
+                                    class="form-control form-control-lg" 
+                                    id="clientEmail" 
+                                    name="clientEmail"
+                                    placeholder="john@example.com"
+                                    required>
+                                <small class="text-danger" id="clientEmailError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="mb-4">
+                                <label for="clientPhone" class="form-label fw-bold">Phone Number <span class="text-danger">*</span></label>
+                                <input 
+                                    type="tel" 
+                                    class="form-control form-control-lg" 
+                                    id="clientPhone" 
+                                    name="clientPhone"
+                                    placeholder="(123) 456-7890"
+                                    required>
+                                <small class="text-danger" id="clientPhoneError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Event Type -->
+                            <div class="mb-4">
+                                <label for="eventType" class="form-label fw-bold">Event Type <span class="text-danger">*</span></label>
+                                <select class="form-select form-select-lg" id="eventType" name="eventType" required>
+                                    <option value="">-- Select Event Type --</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="engagement">Engagement Session</option>
+                                    <option value="bridal">Bridal Shoot</option>
+                                    <option value="event">Event Coverage</option>
+                                </select>
+                                <small class="text-danger" id="eventTypeError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Event Date -->
+                            <div class="mb-4">
+                                <label for="eventDate" class="form-label fw-bold">Event Date <span class="text-danger">*</span></label>
+                                <input 
+                                    type="date" 
+                                    class="form-control form-control-lg" 
+                                    id="eventDate" 
+                                    name="eventDate"
+                                    required>
+                                <small class="text-danger" id="eventDateError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Package Selection -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Package <span class="text-danger">*</span></label>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <input type="radio" class="form-check-input" id="basicPkg" name="package" value="basic" required>
+                                        <label for="basicPkg" class="form-check-label w-100">
+                                            <strong>Basic</strong><br>
+                                            <small class="text-muted">4 hrs - PKR 200,000</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="radio" class="form-check-input" id="premiumPkg" name="package" value="premium" required>
+                                        <label for="premiumPkg" class="form-check-label w-100">
+                                            <strong>Premium</strong><br>
+                                            <small class="text-muted">8 hrs - PKR 450,000</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="radio" class="form-check-input" id="deluxePkg" name="package" value="deluxe" required>
+                                        <label for="deluxePkg" class="form-check-label w-100">
+                                            <strong>Deluxe</strong><br>
+                                            <small class="text-muted">12 hrs - PKR 900,000</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <small class="text-danger" id="packageError" style="display: none;"></small>
+                            </div>
+
+                            <!-- Event Details -->
+                            <div class="mb-4">
+                                <label for="eventDetails" class="form-label fw-bold">Event Details & Special Requests</label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="eventDetails" 
+                                    name="eventDetails"
+                                    rows="4"
+                                    placeholder="Tell us about your event, venue, preferred poses, or any special requests..."
+                                    maxlength="500"></textarea>
+                                <small class="d-block text-muted mt-1">
+                                    <span id="charCount">0</span>/500 characters
+                                </small>
+                            </div>
+
+                            <!-- Payment Plan -->
+                            <div class="mb-4">
+                                <label for="paymentPlan" class="form-label fw-bold">Payment Plan</label>
+                                <select class="form-select form-select-lg" id="paymentPlan" name="paymentPlan">
+                                    <option value="full">Pay Full Amount Now</option>
+                                    <option value="deposit">50% Deposit Now (Balance Before Event)</option>
+                                </select>
+                            </div>
+
+                            <!-- Terms & Conditions -->
+                            <div class="mb-4 form-check">
+                                <input 
+                                    type="checkbox" 
+                                    class="form-check-input" 
+                                    id="agreeTerms" 
+                                    name="agreeTerms"
+                                    required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    I agree to the <a href="#" class="text-decoration-none">terms and conditions</a> <span class="text-danger">*</span>
+                                </label>
+                                <small class="text-danger" id="agreeTermsError" style="display: none; display: block;"></small>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                    <i class="fas fa-check-circle"></i> Proceed to Payment
+                                </button>
+                            </div>
+
+                            <!-- Success Message -->
+                            <div id="successMessage" class="alert alert-success mt-4" style="display: none;">
+                                <i class="fas fa-check-circle"></i>
+                                <strong>Success!</strong> Your booking request has been submitted. You'll receive a confirmation email shortly.
+                            </div>
+
+                            <!-- Error Message -->
+                            <div id="errorMessage" class="alert alert-danger mt-4" style="display: none;">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <strong>Error!</strong> <span id="errorText"></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Info Column -->
+                <div class="col-lg-5">
+                    <!-- Booking Summary -->
+                    <div class="card mb-4 sticky-lg-top">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Booking Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <small class="text-muted">Selected Package:</small>
+                                <h5 id="summaryPackage">-</h5>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted">Event Date:</small>
+                                <h5 id="summaryDate">-</h5>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted">Event Type:</small>
+                                <h5 id="summaryType">-</h5>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5>Total Price:</h5>
+                                <h4 class="text-primary" id="summaryPrice">$0</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="faq-section">
+                        <h5 class="mb-3">Frequently Asked Questions</h5>
+                        
+                        <div class="accordion accordion-flush" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        When do I need to pay?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        For the deposit plan, 50% is due at booking and the balance is due 2 weeks before your event. Full payment is due immediately for the pay-in-full option.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        How long until I get my photos?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Edited photos are delivered within 3-4 weeks after your event, shared via a secure online gallery.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        Can I book multiple photographers?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes! The Premium and Deluxe packages include multiple photographers. You can also add additional photographers to other packages for an extra fee.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                        What's your cancellation policy?
+                                    </button>
+                                </h2>
+                                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Cancellations made 60+ days before the event receive a full refund. 30-60 days: 50% refund. Less than 30 days: No refund (deposit forfeited).
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                        Do you travel outside the city?
+                                    </button>
+                                </h2>
+                                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes, we travel everywhere! Travel fees apply for events outside our service area. Please provide event location for a custom quote.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="mb-3">Muizza Ahmad Photography</h5>
+                    <p class="text-muted">Creating timeless wedding and event photography.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <p><a href="tel:+1234567890" class="text-light text-decoration-none"><i class="fas fa-phone"></i> +1 (234) 567-8900</a></p>
+                    <p><a href="mailto:contact@muizzaahmad.com" class="text-light text-decoration-none"><i class="fas fa-envelope"></i> contact@muizzaahmad.com</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="mb-3">Follow Us</h5>
+                    <a href="https://instagram.com" class="text-light me-3" target="_blank"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="https://facebook.com" class="text-light me-3" target="_blank"><i class="fab fa-facebook fa-lg"></i></a>
+                    <a href="https://twitter.com" class="text-light" target="_blank"><i class="fab fa-twitter fa-lg"></i></a>
+                </div>
+            </div>
+            <hr class="bg-secondary my-4">
+            <p class="text-center text-muted mb-0">&copy; 2024 Muizza Ahmad Photography. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         SCRIPTS
+         ============================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/api-client.js"></script>
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>

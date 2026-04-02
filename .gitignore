@@ -1,0 +1,75 @@
+# ============================================
+# GIT IGNORE - Exclude from version control
+# ============================================
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Node modules
+node_modules/
+npm-debug.log
+npm-debug.log.*
+yarn-error.log
+.yarn-integrity
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Application
+logs/
+*.log
+dist/
+build/
+.cache/
+
+# Uploads (can be large)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# System files
+.env.backup
+.env.*.backup
+
+# OS
+.DS_Store
+.env.swp
+actual_error_log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+mongo_data/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Build outputs
+dist/
+out/
+build/
+
+# SSL certificates (don't commit)
+*.pem
+*.key
+*.cert
+
+# Secret files
+secrets/
+*.secret

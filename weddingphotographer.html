@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muizza Ahmad Photography - Wedding Photography & More</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== FONT IMPORTS ===== */
+        @font-face {
+            font-family: 'Priestacy';
+            src: url('font/Priestacy.otf') format('opentype');
+        }
+
+        /* ===== ROOT VARIABLES & GENERAL STYLES ===== */
+        :root {
+            --primary-brown: #5C4B40;
+            --secondary-brown: #6B4423;
+            --light-brown: #D4A574;
+            --accent-gold: #E8C9A0;
+            --dark-text: #333333;
+            --light-text: #F5F1E8;
+            --light-bg: #FFF9F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: '  ', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION & HEADER ===== */
+        nav {
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--secondary-brown) 100%);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(92, 75, 64, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold) !important;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand .priestacy-name {
+            font-family: 'Priestacy', serif;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand .photography-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            color: var(--light-text) !important;
+            font-weight: 500;
+            margin-left: 1.5rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--light-brown);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--light-brown) !important;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SLIDER SECTION ===== */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(1.05);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease-out;
+            letter-spacing: 2px;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: slideUp 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .btn-custom {
+            background-color: var(--light-brown);
+            color: var(--primary-brown);
+            border: none;
+            padding: 12px 40px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: slideUp 0.8s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-brown);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.4);
+        }
+
+        /* ===== INTRODUCTION SECTION ===== */
+        .intro-section {
+            padding: 80px 0;
+            background: linear-gradient(to right, var(--light-bg) 0%, #ffffff 100%);
+        }
+
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .intro-image {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(92, 75, 64, 0.3);
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .intro-text {
+            flex: 1;
+        }
+
+        .intro-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary-brown);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .intro-text p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .highlight-text {
+            color: var(--light-brown);
+            font-weight: 600;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            padding: 80px 0;
+            background-color: var(--primary-brown);
+            color: var(--light-text);
+        }
+
+        .services-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--light-brown);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .service-card:hover {
+            background: rgba(212, 165, 116, 0.2);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.3);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            color: var(--light-brown);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .gallery-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--primary-brown);
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 300px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(92, 75, 64, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 75, 64, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 3rem;
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-section {
+            padding: 80px 0;
+            background-color: #ffffff;
+        }
+
+        .quote-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .quote-image {
+            flex: 1;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(92, 75, 64, 0.3);
+        }
+
+        .quote-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .quote-content {
+            flex: 1;
+        }
+
+        .quote-content blockquote {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .quote-content blockquote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            font-size: 5rem;
+            color: var(--light-brown);
+            line-height: 0.5;
+        }
+
+        .quote-content p {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary-brown);
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: var(--secondary-brown);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* ===== STYLES SECTION ===== */
+        .styles-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--secondary-brown) 100%);
+            color: var(--light-text);
+        }
+
+        .styles-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--accent-gold);
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+
+        .style-card {
+            position: relative;
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .style-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .style-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            padding: 2rem;
+        }
+
+        .style-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .style-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .style-overlay p {
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+
+        .faq-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--primary-brown);
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+
+        .faq-item {
+            background: white;
+            border-left: 4px solid var(--light-brown);
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(92, 75, 64, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 10px 25px rgba(92, 75, 64, 0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f8f8;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: rgba(212, 165, 116, 0.1);
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            color: var(--primary-brown);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            font-size: 1.2rem;
+            color: var(--light-brown);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .faq-answer.open {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* ===== CONTACT FORM SECTION ===== */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-brown) 0%, var(--secondary-brown) 100%);
+            color: var(--light-text);
+        }
+
+        .contact-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--accent-gold);
+            margin-bottom: 4rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 10px;
+            border: 1px solid var(--light-brown);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid var(--light-brown);
+            color: var(--light-text);
+            padding: 0.75rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--accent-gold);
+            color: var(--light-text);
+            box-shadow: 0 0 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .form-select option {
+            background-color: var(--primary-brown);
+            color: var(--light-text);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--light-brown) 0%, var(--accent-gold) 100%);
+            color: var(--primary-brown);
+            border: none;
+            padding: 0.75rem 3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        .form-message {
+            display: none;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-message.success {
+            background-color: rgba(76, 175, 80, 0.3);
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: rgba(244, 67, 54, 0.3);
+            color: #F44336;
+            border: 1px solid #F44336;
+            display: block;
+        }
+
+        /* ===== FOOTER SECTION ===== */
+        footer {
+            background-color: #2a2a2a;
+            color: var(--light-text);
+            padding: 4rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--light-brown);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-section a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-brown);
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info i {
+            color: var(--light-brown);
+            width: 20px;
+            margin-right: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-brown);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--light-brown);
+            color: var(--primary-brown);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVE STYLES ===== */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .intro-content, .quote-container {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .intro-text h2, .quote-content p {
+                font-size: 2rem;
+            }
+
+            .nav-link {
+                margin-left: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .services-section h2, .gallery-section h2, 
+            .styles-section h2, .faq-section h2, 
+            .contact-section h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p, .btn-custom {
+                font-size: 0.95rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .intro-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION BAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-camera"></i>
+                <span class="priestacy-name">Muizza Ahmad</span>
+                <span class="photography-text">PHOTOGRAPHY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#styles">Styles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Capture Your Love Story</h1>
+            <p>Professional Wedding Photography & Aesthetic Moments</p>
+            <a href="#contact" class="btn btn-custom">Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- ===== INTRODUCTION SECTION ===== -->
+        <section id="about" class="intro-section">
+            <div class="container">
+                <div class="intro-content">
+                    <div class="intro-image">
+                        <img src="media/SW.jpeg" alt="Couple Photo">
+                    </div>
+                    <div class="intro-text">
+                        <h2>About Muizza Ahmad Photography</h2>
+                        <p>
+                            Welcome to <span class="highlight-text">Muizza Ahmad Photography</span>, where we specialize in capturing the most precious moments of your life. With over a decade of experience in wedding photography, we understand that your wedding day is one of the most significant days in your life.
+                    </p>
+                    <p>
+                        Our team is dedicated to creating <span class="highlight-text">timeless, authentic</span> images that tell your unique love story. We believe in the power of genuine emotions and candid moments that truly reflect the beauty of your celebration.
+                    </p>
+                    <p>
+                        From intimate ceremonies to grand celebrations, we approach every wedding with the same passion, creativity, and technical expertise to ensure your memories are preserved in the most beautiful way possible.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" style="background: linear-gradient(rgba(92, 75, 64, 0.7), rgba(92, 75, 64, 0.7)), url('media/wedding photography.jpg') center/cover; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3>Wedding Photography</h3>
+                        <p>Complete coverage of your wedding day with professional editing and beautiful albums. From pre-wedding to reception, we capture every beautiful moment.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" style="background: linear-gradient(rgba(92, 75, 64, 0.7), rgba(92, 75, 64, 0.7)), url('media/female photography.jpg') center/cover; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3>Female Photography</h3>
+                        <p>Specialized shoots celebrating the beauty and strength of women. Perfect for portraits, professional headshots, and empowerment photography sessions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" style="background: linear-gradient(rgba(92, 75, 64, 0.7), rgba(92, 75, 64, 0.7)), url('media/outdoor shoots.jpg') center/cover; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3>Outdoor Shoots</h3>
+                        <p>Scenic outdoor photography sessions in beautiful natural locations. Perfect for engagement, pre-wedding, and adventure-themed shoots with stunning backdrops.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card" style="background: linear-gradient(rgba(92, 75, 64, 0.7), rgba(92, 75, 64, 0.7)), url('media/aesthic shoots.jpg') center/cover; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;">
+                        <h3>Aesthetic Shoots</h3>
+                        <p>Artistic and creative photography focusing on aesthetics, mood, and artistic vision. Perfect for those seeking unique and Instagram-worthy content.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2>Photo Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="media/outdoor shoots.jpg" alt="Wedding Gallery 1">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="media/dreamy.jpg" alt="Wedding Gallery 2">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="media/moon.jpg" alt="Wedding Gallery 3">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="media/night.jpg" alt="Wedding Gallery 4">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUOTE SECTION ===== -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="quote-container">
+                <div class="quote-image">
+                    <img src="media/quote section.jpg" alt="Couple Quote Section">
+                </div>
+                <div class="quote-content">
+                    <blockquote>
+                        <p>"Every Click Holds a Visual Symphony of Love"</p>
+                        
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WEDDING STYLES SECTION ===== -->
+    <section id="styles" class="styles-section">
+        <div class="container">
+            <h2>Wedding Photography Styles</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4">
+                    <div class="style-card">
+                        <img src="media/wedding photography.jpg" alt="Traditional Style">
+                        <div class="style-overlay">
+                            <h3>Traditional</h3>
+                            <p>Classic poses and elegant compositions that create timeless, formal portraits.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="style-card">
+                        <img src="media/candid style.jpg" alt="Candid Style">
+                        <div class="style-overlay">
+                            <h3>Candid</h3>
+                            <p>Unposed, natural moments that capture genuine emotions and authentic interactions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="style-card">
+                        <img src="media/editorial style.jpg" alt="Editorial Style">
+                        <div class="style-overlay">
+                            <h3>Editorial</h3>
+                            <p>Artistic and creative approach with stunning compositions and unique perspectives.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>How far in advance should I book your services?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We recommend booking 6-12 months in advance, especially during peak wedding season (May-October). However, we may have availability for bookings closer to your date depending on our schedule.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>What packages do you offer?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer customizable packages including Photography Only, Photography + Videography, Pre-Wedding Sessions, Engagement Shoots, and Bridal Coverage. Each package can be tailored to fit your needs and budget.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>How long does it take to receive the photos?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Edited photos are typically delivered within 4-6 weeks after your wedding day. We provide them in high-resolution digital format along with a beautiful album. Rush delivery options are available for an additional fee.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Can I get both digital and printed albums?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We provide high-resolution digital copies of all photos and offer beautiful printed albums in various sizes and styles. Our team can guide you through the album customization process.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>Do you offer engagement session photography?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! Pre-wedding and engagement sessions are a wonderful way to get comfortable in front of the camera. We can conduct these at any location of your choice, whether it's your favorite park, beach, or city landmark.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <h3>What is your cancellation and rescheduling policy?</h3>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer flexible rescheduling options up to 60 days before your wedding. Cancellations made more than 60 days in advance receive a full refund. For cancellations within 60 days, we retain the deposit. Please refer to your contract for specific terms.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Let's Talk About Your Dream Wedding</h2>
+            <form class="contact-form" id="contactForm">
+                <div class="form-message" id="formMessage"></div>
+                
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="package">Select Package *</label>
+                    <select class="form-select" id="package" name="package" required>
+                        <option value="">-- Choose a Package --</option>
+                        <option value="photography-only">Photography Only (Full Day)</option>
+                        <option value="photography-video">Photography + Videography</option>
+                        <option value="pre-wedding">Pre-Wedding Session</option>
+                        <option value="engagement">Engagement Shoot</option>
+                        <option value="bridal">Bridal Coverage</option>
+                        <option value="custom">Custom Package</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" required placeholder="Tell us about your wedding vision..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER SECTION ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-camera"></i> Muizza Ahmad</h3>
+                    <p>Creating timeless memories through the art of wedding photography. We specialize in capturing authentic moments that tell your unique love story.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p>
+                        <a href="#home">Home</a><br>
+                        <a href="#gallery">Gallery</a><br>
+                        <a href="#services">Services</a><br>
+                        <a href="#contact">Contact</a>
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i> Your City, Country
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i> +1 (555) 123-4567
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i> hello@muizzaahmad.com
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Muizza Ahmad Photography. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #D4A574;"></i> for your special day.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== FAQ TOGGLE FUNCTIONALITY =====
+        function toggleFAQ(element) {
+            const faqAnswer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(answer => {
+                if (answer !== faqAnswer) {
+                    answer.classList.remove('open');
+                }
+            });
+            document.querySelectorAll('.faq-icon').forEach(faqIcon => {
+                if (faqIcon !== icon) {
+                    faqIcon.classList.remove('open');
+                }
+            });
+
+            // Toggle current FAQ
+            faqAnswer.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        // ===== FORM SUBMISSION & VALIDATION =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const package_name = document.getElementById('package').value;
+            const message = document.getElementById('message').value.trim();
+            const formMessage = document.getElementById('formMessage');
+
+            // Validation
+            if (!name || !email || !phone || !package_name || !message) {
+                formMessage.textContent = '❌ Please fill in all required fields.';
+                formMessage.classList.add('error');
+                formMessage.classList.remove('success');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                formMessage.textContent = '❌ Please enter a valid email address.';
+                formMessage.classList.add('error');
+                formMessage.classList.remove('success');
+                return;
+            }
+
+            // Phone validation
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            if (!phoneRegex.test(phone) || phone.replace(/\D/g, '').length < 10) {
+                formMessage.textContent = '❌ Please enter a valid phone number.';
+                formMessage.classList.add('error');
+                formMessage.classList.remove('success');
+                return;
+            }
+
+            // Success message with animation
+            formMessage.textContent = '✓ Message sent successfully! We will contact you within 24 hours.';
+            formMessage.classList.add('success');
+            formMessage.classList.remove('error');
+            formMessage.style.animation = 'slideDown 0.5s ease-out';
+
+            // Reset form
+            this.reset();
+
+            // Clear message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // ===== SMOOTH SCROLL FOR NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== SCROLL ANIMATION =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .gallery-item, .style-card, .faq-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== NAVBAR ANIMATION ON SCROLL =====
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 5px 20px rgba(92, 75, 64, 0.4)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(92, 75, 64, 0.3)';
+            }
+        });
+    </script>
+
+</body>
+</html>

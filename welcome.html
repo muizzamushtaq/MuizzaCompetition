@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muizza Photography - Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d946a6;
+            --secondary-color: #ec4899;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero {
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            font-size: 1rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary-custom:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary-custom {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary-custom:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+
+        .status-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-warning {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .workflow-section {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 50px 20px;
+            margin: 40px 0;
+            border-radius: 12px;
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .workflow-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .info-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .info-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-badge {
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.3);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container-custom {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container-custom">
+            <h1>🎨 Muizza Photography</h1>
+            <p>Professional Exhibition Management System</p>
+            <a href="#start" class="action-button btn-primary-custom">
+                <i class="fas fa-rocket"></i> Get Started
+            </a>
+            <a href="COMPLETE_SETUP.md" class="action-button btn-secondary-custom">
+                <i class="fas fa-book"></i> View Guide
+            </a>
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section class="workflow-section">
+        <div class="container-custom">
+            <h2 class="text-center mb-4">📋 How It Works</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="workflow-step">
+                        <div class="workflow-number">1</div>
+                        <div><strong>Register</strong> - Create your account</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">2</div>
+                        <div><strong>Login</strong> - Sign in with your credentials</div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">3</div>
+                        <div><strong>Book</strong> - Reserve your photography session</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert alert-light">
+                        <h5>✨ Features</h5>
+                        <ul style="margin-bottom: 0;">
+                            <li>✅ Secure user authentication with bcrypt</li>
+                            <li>✅ Unique booking references</li>
+                            <li>✅ Email validation</li>
+                            <li>✅ SQL injection protection</li>
+                            <li>✅ Mobile responsive design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container-custom">
+            <!-- Quick Access -->
+            <div id="start" class="info-section">
+                <h3>🚀 Quick Access</h3>
+                <div class="grid-2">
+                    <a href="register.html" class="text-decoration-none">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-user-plus"></i></div>
+                            <h4>Register</h4>
+                            <p>Create a new account</p>
+                        </div>
+                    </a>
+                    <a href="login.html" class="text-decoration-none">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-sign-in-alt"></i></div>
+                            <h4>Login</h4>
+                            <p>Sign in to your account</p>
+                        </div>
+                    </a>
+                    <a href="booking.html" class="text-decoration-none">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                            <h4>Book Session</h4>
+                            <p>Reserve a photography session</p>
+                        </div>
+                    </a>
+                    <a href="system-test.html" class="text-decoration-none">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-flask"></i></div>
+                            <h4>System Test</h4>
+                            <p>Verify your setup</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="info-section">
+                <h3>🔧 System Information</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Backend</h5>
+                        <p><strong>Language:</strong> PHP 7.0+</p>
+                        <p><strong>Database:</strong> MySQL (XAMPP)</p>
+                        <p><strong>Security:</strong> Bcrypt, Prepared Statements</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Frontend</h5>
+                        <p><strong>Framework:</strong> Bootstrap 5.3.0</p>
+                        <p><strong>Storage:</strong> localStorage (Sessions)</p>
+                        <p><strong>Validation:</strong> Client & Server-side</p>
+                    </div>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-badge"><i class="fab fa-php"></i> PHP</span>
+                    <span class="tech-badge"><i class="fab fa-database"></i> MySQL</span>
+                    <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+                    <span class="tech-badge"><i class="fab fa-bootstrap"></i> Bootstrap</span>
+                    <span class="tech-badge"><i class="fas fa-lock"></i> Bcrypt</span>
+                </div>
+            </div>
+
+            <!-- Setup Instructions -->
+            <div class="info-section">
+                <h3>📚 Setup Instructions</h3>
+                <ol>
+                    <li><strong>Import Database:</strong> Upload <code>backend/database.sql</code> in phpMyAdmin</li>
+                    <li><strong>Run System Test:</strong> Visit <a href="system-test.html">system-test.html</a> to verify setup</li>
+                    <li><strong>Register User:</strong> Go to <a href="register.html">register.html</a> and create an account</li>
+                    <li><strong>Login:</strong> Visit <a href="login.html">login.html</a> with your credentials</li>
+                    <li><strong>Book Session:</strong> Create a booking at <a href="booking.html">booking.html</a></li>
+                </ol>
+                <div class="alert alert-info mt-3">
+                    <strong>💡 Tip:</strong> For detailed setup instructions, read <a href="COMPLETE_SETUP.md" class="alert-link">COMPLETE_SETUP.md</a>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="info-section">
+                <h3>✨ Key Features</h3>
+                <div class="grid-2">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h5>Secure Authentication</h5>
+                        <p>Bcrypt password hashing with prepared statements</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-database"></i></div>
+                        <h5>MySQL Database</h5>
+                        <p>Reliable data storage with proper schema</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h5>Responsive Design</h5>
+                        <p>Works on desktop, tablet, and mobile devices</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <h5>Form Validation</h5>
+                        <p>Client-side and server-side validation</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-file-invoice"></i></div>
+                        <h5>Booking Management</h5>
+                        <p>Unique reference numbers for tracking</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-diagnoses"></i></div>
+                        <h5>System Diagnostics</h5>
+                        <p>Built-in verification tools</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container-custom">
+            <p>
+                <i class="fas fa-code"></i> Built with PHP, MySQL, Bootstrap, and JavaScript
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 10px;">
+                <i class="fas fa-calendar-alt"></i> Last Updated: 2024 | 
+                <i class="fas fa-check-double"></i> Production Ready
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

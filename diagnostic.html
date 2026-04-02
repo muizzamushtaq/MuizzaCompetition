@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Diagnostic Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f5f5f5; }
+        .test-result { margin: 15px 0; padding: 15px; border-radius: 5px; }
+        .test-result.success { background-color: #d4edda; border-left: 4px solid #28a745; }
+        .test-result.error { background-color: #f8d7da; border-left: 4px solid #dc3545; }
+        .test-result.pending { background-color: #cfe2ff; border-left: 4px solid #0d6efd; }
+        code { background-color: #f0f0f0; padding: 2px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="mb-4">🔍 Backend Diagnostic Test</h1>
+        <p class="text-muted">This page tests if your PHP backend is working correctly.</p>
+        
+        <div id="results"></div>
+
+        <hr>
+        <h3>Manual Tests</h3>
+        <button class="btn btn-primary mb-2" onclick="testPhpBackend()">Test PHP Backend</button>
+        <button class="btn btn-primary mb-2" onclick="testRegisterEndpoint()">Test Register Endpoint</button>
+        <button class="btn btn-primary mb-2" onclick="testLoginEndpoint()">Test Login Endpoint</button>
+        <button class="btn btn-primary mb-2" onclick="testBookingEndpoint()">Test Booking Endpoint</button>
+        <button class="btn btn-info mb-2" onclick="clearResults()">Clear Results</button>
+    </div>
+
+    <script>
+        const resultsDiv = document.getElementById('results');
+
+        function addResult(title, status, message, details = null) {
+            const statusClass = status === 'success' ? 'success' : status === 'error' ? 'error' : 'pending';
+            const statusIcon = status === 'success' ? '✅' : status === 'error' ? '❌' : '⏳';
+            
+            let html = `<div class="test-result ${statusClass}">
+                <h5>${statusIcon} ${title}</h5>
+                <p>${message}</p>`;
+            
+            if (details) {
+                html += `<pre><code>${JSON.stringify(details, null, 2)}</code></pre>`;
+            }
+            
+            html += '</div>';
+            resultsDiv.innerHTML += html;
+        }
+
+        function clearResults() {
+            resultsDiv.innerHTML = '';
+        }
+
+        async function testPhpBackend() {
+            addResult('PHP Backend', 'pending', 'Testing if PHP is responding...');
+            try {
+                const response = await fetch('./backend/test.php');
+                const data = await response.json();
+                
+                // Replace the pending result
+                resultsDiv.innerHTML = resultsDiv.innerHTML.replace(
+                    '<div class="test-result pending">',
+                    '<div class="test-result success">'
+                );
+                
+                addResult('PHP Backend', 'success', 'PHP is responding correctly!', data);
+            } catch (error) {
+                addResult('PHP Backend', 'error', 'Failed to connect: ' + error.message);
+            }
+        }
+
+        async function testRegisterEndpoint() {
+            addResult('Register Endpoint', 'pending', 'Testing POST request to register.php...');
+            try {
+                const response = await fetch('./backend/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ test: true })
+                });
+                
+                const text = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    data = text;
+                }
+
+                const status = response.ok ? 'success' : 'error';
+                addResult('Register Endpoint', status, 
+                    `HTTP ${response.status}: ${response.statusText}`, 
+                    data);
+            } catch (error) {
+                addResult('Register Endpoint', 'error', 'Network error: ' + error.message);
+            }
+        }
+
+        async function testLoginEndpoint() {
+            addResult('Login Endpoint', 'pending', 'Testing POST request to login.php...');
+            try {
+                const response = await fetch('./backend/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ test: true })
+                });
+                
+                const text = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    data = text;
+                }
+
+                const status = response.ok ? 'success' : 'error';
+                addResult('Login Endpoint', status, 
+                    `HTTP ${response.status}: ${response.statusText}`, 
+                    data);
+            } catch (error) {
+                addResult('Login Endpoint', 'error', 'Network error: ' + error.message);
+            }
+        }
+
+        async function testBookingEndpoint() {
+            addResult('Booking Endpoint', 'pending', 'Testing POST request to booking.php...');
+            try {
+                const response = await fetch('./backend/booking.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ test: true })
+                });
+                
+                const text = await response.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch {
+                    data = text;
+                }
+
+                const status = response.ok ? 'success' : 'error';
+                addResult('Booking Endpoint', status, 
+                    `HTTP ${response.status}: ${response.statusText}`, 
+                    data);
+            } catch (error) {
+                addResult('Booking Endpoint', 'error', 'Network error: ' + error.message);
+            }
+        }
+
+        // Run initial tests
+        window.addEventListener('load', async () => {
+            addResult('Starting Tests', 'pending', 'Initializing diagnostic tests...');
+            await new Promise(r => setTimeout(r, 500));
+            resultsDiv.innerHTML = '';
+            
+            await testPhpBackend();
+        });
+    </script>
+</body>
+</html>

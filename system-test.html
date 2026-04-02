@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Test - Muizza Photography</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5 mb-5">
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <h1 class="mb-4">🎨 System Test & Verification</h1>
+                
+                <!-- Test Results -->
+                <div id="testResults">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Quick Links -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>✨ Quick Links</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="register.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-plus"></i> Register New User
+                        </a>
+                        <a href="login.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                        <a href="booking.html" class="list-group-item list-group-item-action">
+                            <i class="fas fa-calendar-check"></i> Book a Session
+                        </a>
+                        <a href="backend/setup-check.php" class="list-group-item list-group-item-action" target="_blank">
+                            <i class="fas fa-database"></i> Check Database Status
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Info -->
+                <div class="alert alert-info mt-4">
+                    <strong>ℹ️ Note:</strong> Run the tests below to verify your system is properly configured.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /**
+         * System Test Script - Diagnostic Version
+         */
+
+        const tests = [];
+        const log = [];
+
+        class SystemTest {
+            constructor() {
+                this.runTests();
+            }
+
+            async runTests() {
+                const resultsDiv = document.getElementById('testResults');
+                resultsDiv.innerHTML = '<div class="alert alert-info">Testing... Please wait...</div>';
+
+                // Test 1: Database Connection
+                await this.testDatabaseConnection();
+
+                // Test 2: Registration Endpoint
+                await this.testRegistrationEndpoint();
+
+                // Test 3: Login Endpoint
+                await this.testLoginEndpoint();
+
+                // Test 4: Booking Endpoint  
+                await this.testBookingEndpoint();
+
+                // Test 5: localStorage Support
+                await this.testLocalStorage();
+
+                // Render results
+                this.renderResults(resultsDiv);
+            }
+
+            addLog(message) {
+                console.log(message);
+                log.push(message);
+            }
+
+            async testDatabaseConnection() {
+                try {
+                    this.addLog('Testing database connection...');
+                    const url = '/muizza@competitipn/backend/setup-check.php';
+                    this.addLog(`Fetching: ${url}`);
+                    
+                    const response = await fetch(url);
+                    this.addLog(`Response status: ${response.status}`);
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    this.addLog(`Database check result: ${JSON.stringify(data.checks?.database)}`);
+                    
+                    tests.push({
+                        name: '🗄️ Database Connection',
+                        status: data.checks?.database?.status === 'success' ? 'success' : 'error',
+                        message: data.checks?.database?.message || 'Database connected'
+                    });
+                } catch (error) {
+                    this.addLog(`Database test error: ${error.message}`);
+                    tests.push({
+                        name: '🗄️ Database Connection',
+                        status: 'error',
+                        message: `Error: ${error.message}`
+                    });
+                }
+            }
+
+            async testRegistrationEndpoint() {
+                try {
+                    this.addLog('Testing registration endpoint...');
+                    const url = '/muizza@competitipn/backend/register.php';
+                    
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name: 'Test',
+                            email: 'invalid-email',
+                            password: '123'
+                        })
+                    });
+                    
+                    this.addLog(`Register response status: ${response.status}`);
+                    
+                    tests.push({
+                        name: '📝 Registration Endpoint',
+                        status: (response.status >= 200 && response.status < 500) ? 'success' : 'error',
+                        message: `Endpoint responding (status: ${response.status})`
+                    });
+                } catch (error) {
+                    this.addLog(`Register test error: ${error.message}`);
+                    tests.push({
+                        name: '📝 Registration Endpoint',
+                        status: 'error',
+                        message: `Error: ${error.message}`
+                    });
+                }
+            }
+
+            async testLoginEndpoint() {
+                try {
+                    this.addLog('Testing login endpoint...');
+                    const url = '/muizza@competitipn/backend/login.php';
+                    
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: 'test@example.com',
+                            password: 'test123'
+                        })
+                    });
+                    
+                    this.addLog(`Login response status: ${response.status}`);
+                    
+                    tests.push({
+                        name: '🔐 Login Endpoint',
+                        status: (response.status >= 200 && response.status < 500) ? 'success' : 'error',
+                        message: `Endpoint responding (status: ${response.status})`
+                    });
+                } catch (error) {
+                    this.addLog(`Login test error: ${error.message}`);
+                    tests.push({
+                        name: '🔐 Login Endpoint',
+                        status: 'error',
+                        message: `Error: ${error.message}`
+                    });
+                }
+            }
+
+            async testBookingEndpoint() {
+                try {
+                    this.addLog('Testing booking endpoint...');
+                    const url = '/muizza@competitipn/backend/booking.php';
+                    
+                    const response = await fetch(url, {
+                        method: 'GET'
+                    });
+                    
+                    this.addLog(`Booking response status: ${response.status}`);
+                    
+                    tests.push({
+                        name: '📅 Booking Endpoint',
+                        status: (response.status >= 200 && response.status < 500) ? 'success' : 'error',
+                        message: `Endpoint responding (status: ${response.status})`
+                    });
+                } catch (error) {
+                    this.addLog(`Booking test error: ${error.message}`);
+                    tests.push({
+                        name: '📅 Booking Endpoint',
+                        status: 'error',
+                        message: `Error: ${error.message}`
+                    });
+                }
+            }
+
+            async testLocalStorage() {
+                try {
+                    this.addLog('Testing localStorage...');
+                    localStorage.setItem('test_key', 'test_value');
+                    const value = localStorage.getItem('test_key');
+                    localStorage.removeItem('test_key');
+                    
+                    const success = value === 'test_value';
+                    this.addLog(`localStorage test: ${success ? 'PASS' : 'FAIL'}`);
+                    
+                    tests.push({
+                        name: '💾 localStorage Support',
+                        status: success ? 'success' : 'error',
+                        message: 'localStorage is working properly'
+                    });
+                } catch (error) {
+                    this.addLog(`localStorage test error: ${error.message}`);
+                    tests.push({
+                        name: '💾 localStorage Support',
+                        status: 'error',
+                        message: `Error: ${error.message}`
+                    });
+                }
+            }
+
+            renderResults(container) {
+                let html = '<div class="mb-3">';
+
+                tests.forEach(test => {
+                    const icon = test.status === 'success' ? '✅' : '⚠️';
+                    const bgClass = test.status === 'success' ? 'bg-light border-success' : 'bg-light border-warning';
+                    
+                    html += `
+                        <div class="card mb-2 border-2 ${bgClass}">
+                            <div class="card-body">
+                                <h6 class="card-title">${icon} ${test.name}</h6>
+                                <p class="card-text text-muted">${test.message}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += '</div>';
+
+                // Summary
+                const successCount = tests.filter(t => t.status === 'success').length;
+                const totalCount = tests.length;
+
+                html += `
+                    <div class="alert alert-success">
+                        <strong>${successCount}/${totalCount}</strong> tests passed
+                    </div>
+                `;
+
+                // Debug info
+                if (successCount < totalCount) {
+                    html += `
+                        <div class="alert alert-info">
+                            <strong>💡 Debug Info:</strong>
+                            <pre style="max-height: 300px; overflow-y: auto; font-size: 0.85rem;">${log.join('\\n')}</pre>
+                            <p style="margin-top: 15px;"><strong>Note:</strong> Ensure you're accessing this page from <code>http://localhost/muizza@competitipn/system-test.html</code></p>
+                        </div>
+                    `;
+                }
+
+                container.innerHTML = html;
+            }
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', () => {
+            new SystemTest();
+        });
+    </script>
+</body>
+</html>
